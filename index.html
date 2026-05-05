@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centro Colores MIDI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Centro Colores MIDI</h1>
+    <p id="midi-status" class="midi-status">Waiting for MIDI access…</p>
+  </header>
+
+  <main>
+
+    <!-- Light / RGB grid -->
+    <section class="color-section">
+      <h2>Light — RGB</h2>
+      <div class="color-grid" id="rgb-grid">
+
+        <div class="channel" id="channel-r">
+          <div class="swatch" id="swatch-r"></div>
+          <span class="label" id="label-r">R: 0</span>
+          <span class="knob-hint">Strip 1 · Knob 1</span>
+        </div>
+
+        <div class="channel" id="channel-g">
+          <div class="swatch" id="swatch-g"></div>
+          <span class="label" id="label-g">G: 0</span>
+          <span class="knob-hint">Strip 2 · Knob 1</span>
+        </div>
+
+        <div class="channel" id="channel-b">
+          <div class="swatch" id="swatch-b"></div>
+          <span class="label" id="label-b">B: 0</span>
+          <span class="knob-hint">Strip 3 · Knob 1</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Print / CMYK grid -->
+    <section class="color-section">
+      <h2>Print — CMYK</h2>
+      <div class="color-grid" id="cmyk-grid">
+
+        <div class="channel" id="channel-c">
+          <div class="swatch" id="swatch-c"></div>
+          <span class="label" id="label-c">C: 0%</span>
+          <span class="knob-hint">Strip 4 · Knob 1</span>
+        </div>
+
+        <div class="channel" id="channel-m">
+          <div class="swatch" id="swatch-m"></div>
+          <span class="label" id="label-m">M: 0%</span>
+          <span class="knob-hint">Strip 5 · Knob 1</span>
+        </div>
+
+        <div class="channel" id="channel-y">
+          <div class="swatch" id="swatch-y"></div>
+          <span class="label" id="label-y">Y: 0%</span>
+          <span class="knob-hint">Strip 6 · Knob 1</span>
+        </div>
+
+        <div class="channel" id="channel-k">
+          <div class="swatch" id="swatch-k"></div>
+          <span class="label" id="label-k">K: 0%</span>
+          <span class="knob-hint">Strip 7 · Knob 1</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+/* ── Reset ──────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Design tokens ──────────────────────────────────────────────────── */
+:root {
+  --bg:           #111118;
+  --surface:      #1c1c2a;
+  --channel-bg:   #23233a;
+  --border:       #2e2e4a;
+  --text:         #d8d8e8;
+  --text-dim:     #666680;
+  --accent:       #5b5bff;
+  --radius-lg:    14px;
+  --radius-sm:    8px;
+  --gap:          18px;
+  --swatch-size:  110px;
+  --transition:   background-color 80ms linear;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────── */
+body {
+  font-family: 'Courier New', Courier, monospace;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 32px 24px 48px;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────── */
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+h1 {
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  letter-spacing: 0.12em;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.midi-status {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  transition: color 0.4s;
+}
+
+.midi-status.connected { color: #4dcc7a; }
+.midi-status.error     { color: #ff5555; }
+
+/* ── Section ────────────────────────────────────────────────────────── */
+.color-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  margin-bottom: 28px;
+}
+
+.color-section h2 {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 22px;
+}
+
+/* ── Grid ───────────────────────────────────────────────────────────── */
+.color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+/* ── Channel card ───────────────────────────────────────────────────── */
+.channel {
+  flex: 1 1 var(--swatch-size);
+  min-width: var(--swatch-size);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: var(--channel-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px 12px 14px;
+}
+
+/* ── Swatch ─────────────────────────────────────────────────────────── */
+.swatch {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 120px;
+  border-radius: var(--radius-sm);
+  background-color: #000;
+  transition: var(--transition);
+  border: 1px solid rgba(255 255 255 / 0.08);
+}
+
+/* CMYK swatches start from white (blank paper) */
+#swatch-c,
+#swatch-m,
+#swatch-y,
+#swatch-k {
+  background-color: #fff;
+}
+
+/* ── Labels ─────────────────────────────────────────────────────────── */
+.label {
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.knob-hint {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  :root {
+    --swatch-size: 80px;
+    --gap: 12px;
+  }
+
+  body {
+    padding: 20px 12px 32px;
+  }
+}
