@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro Colores MIDI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Centro Colores MIDI</h1>
+    <div id="midi-status" class="midi-status disconnected">
+      <span class="status-dot"></span>
+      <span class="status-text">Sin conexión MIDI</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Light / Additive color grid (RGB) -->
+    <section class="color-section" id="light-section">
+      <h2 class="section-title">
+        <span class="section-icon">&#9788;</span>
+        Luz
+        <span class="section-subtitle">Aditivo · RGB</span>
+      </h2>
+      <div class="channel-grid rgb-grid">
+
+        <div class="channel-card" id="card-r">
+          <div class="swatch" id="swatch-r"></div>
+          <div class="channel-info">
+            <span class="channel-label">R</span>
+            <span class="channel-value" id="value-r">0</span>
+          </div>
+          <div class="knob-indicator">CC <span id="cc-r">16</span></div>
+        </div>
+
+        <div class="channel-card" id="card-g">
+          <div class="swatch" id="swatch-g"></div>
+          <div class="channel-info">
+            <span class="channel-label">G</span>
+            <span class="channel-value" id="value-g">0</span>
+          </div>
+          <div class="knob-indicator">CC <span id="cc-g">17</span></div>
+        </div>
+
+        <div class="channel-card" id="card-b">
+          <div class="swatch" id="swatch-b"></div>
+          <div class="channel-info">
+            <span class="channel-label">B</span>
+            <span class="channel-value" id="value-b">0</span>
+          </div>
+          <div class="knob-indicator">CC <span id="cc-b">18</span></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Print / Subtractive color grid (CMYK) -->
+    <section class="color-section" id="print-section">
+      <h2 class="section-title">
+        <span class="section-icon">&#9632;</span>
+        Impresión
+        <span class="section-subtitle">Sustractivo · CMYK</span>
+      </h2>
+      <div class="channel-grid cmyk-grid">
+
+        <div class="channel-card" id="card-c">
+          <div class="swatch" id="swatch-c"></div>
+          <div class="channel-info">
+            <span class="channel-label">C</span>
+            <span class="channel-value" id="value-c">0<span class="unit">%</span></span>
+          </div>
+          <div class="knob-indicator">CC <span id="cc-c">20</span></div>
+        </div>
+
+        <div class="channel-card" id="card-m">
+          <div class="swatch" id="swatch-m"></div>
+          <div class="channel-info">
+            <span class="channel-label">M</span>
+            <span class="channel-value" id="value-m">0<span class="unit">%</span></span>
+          </div>
+          <div class="knob-indicator">CC <span id="cc-m">21</span></div>
+        </div>
+
+        <div class="channel-card" id="card-y">
+          <div class="swatch" id="swatch-y"></div>
+          <div class="channel-info">
+            <span class="channel-label">Y</span>
+            <span class="channel-value" id="value-y">0<span class="unit">%</span></span>
+          </div>
+          <div class="knob-indicator">CC <span id="cc-y">22</span></div>
+        </div>
+
+        <div class="channel-card" id="card-k">
+          <div class="swatch" id="swatch-k"></div>
+          <div class="channel-info">
+            <span class="channel-label">K</span>
+            <span class="channel-value" id="value-k">0<span class="unit">%</span></span>
+          </div>
+          <div class="knob-indicator">CC <span id="cc-k">24</span></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="midi.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #111113;
+  --surface: #1a1a1e;
+  --border: #2a2a30;
+  --text-primary: #e8e8ec;
+  --text-secondary: #7a7a88;
+  --text-muted: #44444e;
+  --accent: #4a4aff;
+  --radius: 12px;
+  --swatch-height: 160px;
+  --transition: 80ms ease;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Courier New', Courier, monospace;
+  min-height: 100vh;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* ── Header ── */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.25rem;
+}
+
+h1 {
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* ── MIDI Status ── */
+
+.midi-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.midi-status.disconnected {
+  color: var(--text-muted);
+}
+
+.midi-status.connected {
+  color: var(--text-primary);
+  border-color: #1a8a3a;
+}
+
+.midi-status.connected .status-dot {
+  background: #2ecc71;
+  box-shadow: 0 0 6px #2ecc7180;
+}
+
+.midi-status.error {
+  color: #e05050;
+  border-color: #6a2020;
+}
+
+.midi-status.error .status-dot {
+  background: #e05050;
+}
+
+/* ── Main layout ── */
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* ── Section ── */
+
+.color-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.section-title {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.section-icon {
+  font-size: 0.9rem;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+}
+
+/* ── Channel grids ── */
+
+.channel-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.rgb-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.cmyk-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* ── Channel card ── */
+
+.channel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--transition);
+}
+
+.channel-card.active {
+  border-color: #555566;
+}
+
+/* ── Color swatch ── */
+
+.swatch {
+  height: var(--swatch-height);
+  width: 100%;
+  background: #000;
+  transition: background-color var(--transition);
+}
+
+/* ── Channel info row ── */
+
+.channel-info {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.65rem 0.85rem 0.35rem;
+}
+
+.channel-label {
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+}
+
+.channel-value {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.channel-value .unit {
+  font-size: 0.7em;
+  color: var(--text-secondary);
+  margin-left: 1px;
+}
+
+/* ── Knob indicator ── */
+
+.knob-indicator {
+  padding: 0.25rem 0.85rem 0.65rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 640px) {
+  body {
+    padding: 1.25rem;
+  }
+
+  :root {
+    --swatch-height: 100px;
+  }
+
+  .cmyk-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rgb-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 380px) {
+  .rgb-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .cmyk-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
